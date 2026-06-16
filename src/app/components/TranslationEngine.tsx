@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-// Import our newly isolated Furigana typesetting utility
 import { renderWithFurigana } from '@/utils/japanese';
 
 interface TransformationResponse {
