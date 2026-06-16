@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gozaru Translate
 
-## Getting Started
+Gozaru Translate is a high-performance, media-agnostic Japanese pop-culture subtext engine and linguistic sandbox. Unlike standard translators that provide rigid textbook translations, Gozaru Translate maps sentences across five distinct Japanese regional dialects and *Yakuwarigo* (role languages) common in manga, anime, and light novels.
 
-First, run the development server:
+## 🚀 Tech Stack & Infrastructure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Framework:** Next.js (App Router, Server-to-Client split optimization)
+- **Styling:** Tailwind CSS
+- **AI Core:** Google `@google/genai` SDK powered by `gemini-3.1-flash-lite`
+- **Rate Limiting:** Upstash Redis (Stateless HTTP REST connection client)
+- **Monetization:** NitroPay programmatic ad layout integration
+
+---
+
+## 📂 Project Structure (`src/` Architecture)
+
+```text
+gozaru-translate/
+├── public/                  # Core static assets & character avatars
+│   └── avatars/             # 6 fixed identity persona .webp files
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   └── translate/
+│   │   │       └── route.ts # Upstash-protected backend Gemini schema handler
+│   │   ├── globals.css      # Core style configurations
+│   │   ├── layout.tsx       # Metadata API and global ad scripts injection
+│   │   └── page.tsx         # Static server-rendered layout optimized for SEO
+│   ├── components/
+│   │   └── TranslationEngine.tsx # Interactive text-processing form & response grid
+│   └── utils/
+│       └── japanese.tsx     # Specialized Unicode regex token parser & typesetter
+├── .env.local               # Private local environment variables (gitignored)
+├── AGENTS.md                # System directives for AI coding assistants
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Environmental Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To test locally, create a `.env.local` file in the root directory and hydrate it with your production keys:
 
-## Learn More
+```env
+# Gemini Auth Token
+GEMINI_API_KEY="AIzaSyYourSecretKeyHere"
 
-To learn more about Next.js, take a look at the following resources:
+# Stateless Upstash Database Links
+UPSTASH_REDIS_REST_URL="[https://your-db-endpoint.upstash.io](https://your-db-endpoint.upstash.io)"
+UPSTASH_REDIS_REST_TOKEN="YourTokenHere"
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📦 Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Install dependencies
+npm install
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Run the development server
+npm run dev
+```
